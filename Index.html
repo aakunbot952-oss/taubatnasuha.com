@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Taubat Nasuha | Kembali Kepada Allah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a2f2a 0%, #064e3b 50%, #022c22 100%);
+            color: #f0fdf4;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMASI BACKGROUND ISLAMI ========== */
+        .background-islamic {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        /* Pola geometris islami */
+        .islamic-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,215,0,0.03) 2%, transparent 2.5%);
+            background-size: 40px 40px;
+            animation: patternMove 60s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        /* Cahaya lembut dari atas (nur) */
+        .divine-light {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, rgba(255,215,0,0) 70%);
+            animation: lightPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes lightPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        /* Daun-daun berguguran (simbol ketenangan) */
+        .falling-leaf {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: fall 15s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== HEADER DENGAN AYAT ========== */
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #fde047, #facc15);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            color: #fde047;
+            margin: 1rem 0;
+        }
+
+        .latin {
+            font-style: italic;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .artinya {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* ========== ISI UTAMA ========== */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card:hover {
+            border-color: rgba(250, 204, 21, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: #facc15;
+            margin-bottom: 1rem;
+            border-left: 4px solid #facc15;
+            padding-left: 1rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: #e5e7eb;
+        }
+
+        /* ========== LANGKAH-LANGKAH TAUBAT ========== */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .step {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            width: 220px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(250, 204, 21, 0.2);
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+            border-color: #facc15;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #facc15;
+            color: #064e3b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== DOA TAUBAT ========== */
+        .doa-box {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.8), rgba(2, 44, 34, 0.8));
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid #facc15;
+            margin: 2rem 0;
+        }
+
+        .doa-arab {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            line-height: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .doa-latin {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #fde047;
+        }
+
+        /* ========== MOTIVASI ========== */
+        .motivation {
+            background: rgba(250, 204, 21, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            border-left: 5px solid #facc15;
+            border-right: 5px solid #facc15;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(250, 204, 21, 0.2);
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* ========== TOMBOL SHARE ========== */
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .share-btn {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            color: #facc15;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .share-btn:hover {
+            background: #facc15;
+            color: #064e3b;
+        }
+
+        @media (max-width: 700px) {
+            .header h1 { font-size: 2rem; }
+            .arabic { font-size: 1.2rem; }
+            .doa-arab { font-size: 1.2rem; }
+            .step { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Islami -->
+<div class="background-islamic">
+    <div class="islamic-pattern"></div>
+    <div class="divine-light"></div>
+    <!-- Daun berguguran (JavaScript akan menambahkan) -->
+</div>
+
+<div class="container">
+    <!-- Header dengan Ayat -->
+    <div class="header">
+        <h1>🤲 Taubat Nasuha</h1>
+        <div class="arabic">وَتُوبُوا إِلَى اللَّهِ جَمِيعًا أَيُّهَ الْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ</div>
+        <div class="latin">"Wa tūbū ilallāhi jamī'an ayyuhal-mu'minūna la'allakum tufliḥūn"</div>
+        <div class="artinya">"Dan bertobatlah kamu sekalian kepada Allah, wahai orang-orang yang beriman, agar kamu beruntung." (QS. An-Nur: 31)</div>
+    </div>
+
+    <!-- Pengertian Taubat Nasuha -->
+    <div class="card">
+        <h2>📖 Apa Itu Taubat Nasuha?</h2>
+        <p><strong>Taubat Nasuha</strong> adalah tobat yang sebenar-benarnya, tobat yang tulus ikhlas karena Allah, disertai dengan:</p>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>✅ Menyesali dosa-dosa yang pernah dilakukan</li>
+            <li>✅ Segera meninggalkan dosa tersebut</li>
+            <li>✅ Bertekad kuat untuk tidak mengulanginya lagi selamanya</li>
+            <li>✅ Jika dosa berkaitan dengan hak manusia, wajib mengembalikan haknya</li>
+        </ul>
+        <p style="margin-top: 1rem;">Rasulullah ﷺ bersabda: <em>"Setiap anak Adam pasti berbuat dosa, dan sebaik-baik orang yang berbuat dosa adalah yang bertaubat."</em> (HR. Tirmidzi)</p>
+    </div>
+
+    <!-- 3 Syarat Taubat Nasuha -->
+    <div class="card">
+        <h2>🔑 3 Syarat Mutlak Taubat Nasuha</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Meninggalkan Dosa</h3>
+                <p style="font-size: 0.9rem;">Segera tinggalkan maksiat, baik kecil maupun besar</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Menyesali Perbuatan</h3>
+                <p style="font-size: 0.9rem;">Penyesalan yang mendalam dalam hati</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Bertekad Tidak Mengulang</h3>
+                <p style="font-size: 0.9rem;">Azam yang kuat selamanya</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doa Taubat (Sayyidul Istighfar) -->
+    <div class="doa-box">
+        <h2 style="color: #facc15; margin-bottom: 1rem;">🌟 Doa Taubat Terbaik</h2>
+        <div class="doa-arab">
+            اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلا أَنْتَ
+        </div>
+        <div class="doa-latin">
+            "Allahumma anta rabbi la ilaha illa anta khalaqtani wa ana abduka wa ana 'ala 'ahdika wa wa'dika mastatha'tu, a'udzu bika min syarri ma shana'tu, abu'u laka bini'matika 'alayya wa abu'u bidzanbi faghfirli fa innahu la yaghfirudz dzunuba illa anta."
+        </div>
+        <div class="artinya">
+            "Ya Allah, Engkaulah Tuhanku, tidak ada Tuhan yang berhak disembah selain Engkau. Engkau yang menciptakanku, aku adalah hamba-Mu, aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejahatan yang telah kuperbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku. Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau."
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">📚 Sayyidul Istighfar (HR. Bukhari)</p>
+    </div>
+
+    <!-- Motivasi -->
+    <div class="motivation">
+        <p style="font-size: 1.3rem;">💚 <strong>Jangan Berputus Asa dari Rahmat Allah</strong> 💚</p>
+        <p style="margin-top: 0.5rem;">Allah berfirman:</p>
+        <div class="arabic" style="font-size: 1.3rem;">۞ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا</div>
+        <p><em>"Katakanlah: Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kalian berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya."</em> (QS. Az-Zumar: 53)</p>
+    </div>
+
+    <!-- Info Tambahan -->
+    <div class="card">
+        <h2>🌿 Keutamaan Taubat Nasuha</h2>
+        <ul style="margin-left: 1.5rem;">
+            <li>🌙 Dihapuskannya dosa-dosa, sekecil apapun</li>
+            <li>🌟 Dicintai oleh Allah (QS. Al-Baqarah: 222)</li>
+            <li>📿 Dibukakan pintu rezeki dan kemudahan</li>
+            <li>🤲 Dikabulkannya doa-doa</li>
+            <li>🏡 Dimasukkan ke dalam surga (QS. At-Tahrim: 8)</li>
+        </ul>
+    </div>
+
+    <!-- Catatan Penutup -->
+    <div class="card">
+        <h2>💌 Pesan untuk Diri Sendiri</h2>
+        <p>Setiap manusia tidak luput dari dosa. Namun, jangan biarkan dosa menjauhkan kita dari Allah. <strong>Taubat Nasuha</strong> adalah pintu kembali yang selalu terbuka. Selagi nyawa masih di kandungan, selagi matahari masih terbit dari timur, Allah menanti taubat hamba-Nya.</p>
+        <p style="margin-top: 1rem;">Jangan tunda taubat! Karena kematian datang tanpa diundang. Perbanyak istighfar, perbaiki shalat, dan perbanyak sedekah. Semoga Allah menerima taubat kita semua. Aamiin 🤲</p>
+    </div>
+
+    <!-- Tombol Share -->
+    <div class="share-buttons">
+        <a href="#" class="share-btn" id="shareWhatsapp">📱 Bagikan ke WhatsApp</a>
+        <a href="#" class="share-btn" id="copyLink">📋 Salin Link</a>
+    </div>
+
+    <footer>
+        <p>🌟 "Sesungguhnya Allah menyukai orang-orang yang bertaubat dan menyukai orang-orang yang menyucikan diri." (QS. Al-Baqarah: 222) 🌟</p>
+        <p style="margin-top: 1rem;">© 2025 — Renungan Taubat Nasuha | Semoga Bermanfaat</p>
+    </footer>
+</div>
+
+<script>
+    // ========== DAUN BERGUGURAN (EFEK TENANG) ==========
+    const leaves = ['🍃', '🌿', '🍂', '✨', '🤲'];
+    function createLeaf() {
+        const leaf = document.createElement('div');
+        leaf.classList.add('falling-leaf');
+        leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+        leaf.style.left = Math.random() * 100 + '%';
+        leaf.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+        leaf.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        leaf.style.animationDelay = Math.random() * 5 + 's';
+        document.querySelector('.background-islamic').appendChild(leaf);
+        setTimeout(() => leaf.remove(), 15000);
+    }
+
+    // Tambah daun setiap 3 detik
+    setInterval(createLeaf, 3000);
+    for(let i = 0; i < 5; i++) setTimeout(createLeaf, i * 500);
+
+    // ========== SHARE WHATSAPP ==========
+    document.getElementById('shareWhatsapp')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const text = encodeURIComponent("🤲 *Taubat Nasuha* 🤲\n\nKembali kepada Allah dengan taubat sebenar-benarnya.\n\n\"Dan bertobatlah kamu sekalian kepada Allah, wahai orang-orang yang beriman, agar kamu beruntung.\" (QS. An-Nur: 31)\n\nBaca selengkapnya di sini:\n" + window.location.href);
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    });
+
+    // ========== COPY LINK ==========
+    document.getElementById('copyLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigator.clipboard.writeText(window.location.href);
+        alert('✅ Link telah disalin! Bagikan ke teman-teman.');
+    });
+
+    // ========== SCROLL ANIMATION ULANG ==========
+    const cards = document.querySelectorAll('.card, .doa-box, .motivation');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+</script>
+</body>
+</html>
